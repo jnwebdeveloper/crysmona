@@ -18,6 +18,7 @@ import PayPalReturn from "./pages/PayPalReturn";
 import ProductPage from "./pages/ProductPage";
 import SupportPage from "./pages/SupportPage";
 import { WishlistPage } from "./pages/WishlistPage";
+import LinkPage from "./pages/LinkPage";
 
 // Admin is only for staff, so it is split into its own bundle and loaded on demand.
 const AdminPage = lazy(() => import("./pages/Admin"));
@@ -47,10 +48,23 @@ function NavigationEffects() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  // Keep this utility page outside the store shell so it stays independent of
+  // the catalog route tree and never falls through to the storefront 404.
+  if (pathname.replace(/\/+$/, "") === "/link") {
+    return (
+      <>
+        <NavigationEffects />
+        <LinkPage />
+      </>
+    );
+  }
+
   return (
     <>
       <NavigationEffects />
       <Routes>
+        <Route path="/link" element={<LinkPage />} />
         <Route
           path="inventory/:section?"
           element={

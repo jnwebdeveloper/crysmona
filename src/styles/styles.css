@@ -4956,3 +4956,151 @@ html {
 .contact-layout .contact-form { margin:0; padding:24px; max-width:none; width:100%; min-width:0; box-sizing:border-box; align-content:start; }
 .contact-layout .contact-form input, .contact-layout .contact-form textarea { min-width:0; width:100%; box-sizing:border-box; }
 @media(max-width:900px) { .contact-layout { grid-template-columns:1fr; gap:24px; } .contact-layout .contact-form { padding:0; } }
+
+/* Standalone social landing page */
+.link-page {
+  --link-ink: #39251d;
+  --link-muted: #79675d;
+  --link-gold: #a8793c;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 38px 22px 26px;
+  color: var(--link-ink);
+  background:
+    radial-gradient(ellipse at 50% 6%, rgba(255,255,255,.94), transparent 48%),
+    linear-gradient(145deg, #f4eadb 0%, #fbf8f2 48%, #eee1cf 100%);
+}
+.link-page__glow {
+  pointer-events: none;
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  left: 50%;
+  top: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(186,143,83,.12), transparent 68%);
+}
+.link-page__wrap {
+  position: relative;
+  width: min(100%, 620px);
+  margin: 0 auto;
+}
+.link-profile { text-align: center; }
+.link-profile__logo {
+  display: block;
+  width: 250px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+.link-profile__logo img { display: block; width: 100%; height: auto; object-fit: contain; }
+.link-pinterest-icon { fill: currentColor; stroke: none; }
+.link-profile__eyebrow {
+  display: block;
+  color: var(--link-gold);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+}
+.link-profile > p {
+  max-width: 450px;
+  margin: 0 auto;
+  color: var(--link-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.link-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0 30px;
+}
+.link-socials a {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #78552f;
+  border: 1px solid rgba(120,85,47,.23);
+  border-radius: 50%;
+  background: rgba(255,255,255,.45);
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+.link-socials a:hover { color: #fff; background: #79552f; transform: translateY(-2px); }
+.link-socials svg { width: 18px; height: 18px; stroke-width: 1.8; }
+.link-socials a svg path { vector-effect: non-scaling-stroke; }
+.link-cards { display: grid; gap: 12px; }
+.link-card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 15px;
+  min-height: 82px;
+  padding: 12px 18px;
+  color: var(--link-ink);
+  text-decoration: none;
+  border: 1px solid rgba(133,99,60,.15);
+  border-radius: 9px;
+  background: rgba(255,255,255,.76);
+  box-shadow: 0 8px 22px rgba(74,49,29,.055);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.link-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168,121,60,.46);
+  box-shadow: 0 12px 26px rgba(74,49,29,.11);
+}
+.link-card--featured {
+  color: #fffaf1;
+  border-color: #493024;
+  background: linear-gradient(115deg, #39251d 0%, #503729 100%);
+}
+.link-card__mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  overflow: hidden;
+  color: #9c7039;
+  border: 1px solid rgba(168,121,60,.25);
+  border-radius: 7px;
+  background: #f7f0e5;
+  font: 600 27px/1 "Cormorant Garamond", Georgia, serif;
+}
+.link-card__mark img { width: 42px; height: 42px; object-fit: contain; }
+.link-card__mark--gem { font-size: 29px; }
+.link-card__mark--jewel { font-size: 34px; }
+.link-card__mark--contact svg,.link-card__mark--social svg { width: 20px; height: 20px; }
+.link-card__copy { min-width: 0; }
+.link-card__copy strong,.link-card__copy small { display: block; }
+.link-card__copy strong { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.link-card__copy small { margin-top: 5px; color: var(--link-muted); font-size: 10px; line-height: 1.4; }
+.link-card--featured .link-card__copy small { color: #dfcdb5; }
+.link-card__arrow { width: 17px; height: 17px; color: var(--link-gold); }
+.link-card--featured .link-card__arrow { color: #e8c58f; }
+.link-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  margin: 18px 0 0;
+  padding: 0;
+  background: transparent;
+  color: #8e7968;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+.link-footer i { width: 3px; height: 3px; border-radius: 50%; background: var(--link-gold); }
+@media (max-width: 520px) {
+  .link-page { padding: 24px 16px 22px; }
+  .link-profile__logo { width: 210px; margin-bottom: 10px; }
+  .link-profile > p { max-width: 350px; font-size: 12px; }
+  .link-socials { gap: 11px; margin: 19px 0 25px; }
+  .link-socials a { width: 39px; height: 39px; }
+  .link-card { grid-template-columns: 46px minmax(0, 1fr) 18px; gap: 12px; min-height: 76px; padding: 10px 13px; }
+  .link-card__mark { width: 44px; height: 44px; }
+  .link-card__mark img { width: 38px; height: 38px; }
+}
