@@ -18,6 +18,8 @@ import adminAuth from "./routes/admin-auth.js";
 import { adminRequestSecurity } from "./auth/admin/middleware.js";
 import { ensureStateSchema } from "./lib/schema.js";
 import { storageConfig } from "./services/storage.js";
+import { twilioReady } from "./services/twilio.js";
+import { appMode } from "./auth/customer/otp.js";
 const webOrigin = process.env.WEB_ORIGIN || "http://localhost:5173";
 if (
   process.env.NODE_ENV === "production" &&
@@ -29,6 +31,12 @@ if (
 }
 if (process.env.PAYPAL_ENV !== "live" && (!process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET)) log.warn("PayPal sandbox is disabled until PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET are configured.");
 if (process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET && !process.env.PAYPAL_WEBHOOK_ID) log.warn("PayPal webhooks are disabled until PAYPAL_WEBHOOK_ID is configured; held payments settle only when the customer confirms again.");
+// Throws on an unknown APP_MODE, so a typo stops startup instead of breaking login.
+const mode = appMode();
+if (!process.env.APP_MODE && process.env.NODE_ENV === "production") log.warn("APP_MODE is not set, so it defaults to local: customer login accepts the fixed code 123456. Set APP_MODE=prod on the live server.");
+if (mode !== "prod") log.info(`APP_MODE=${mode}: customer login uses the fixed code 123456, no SMS is sent.`);
+else if (twilioReady()) log.info("APP_MODE=prod: customer login codes are sent by SMS through Twilio Verify.");
+else log.error("APP_MODE=prod but TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_VERIFY_SERVICE_SID are not all set: customer login is unavailable.");
 const { active: mediaStorage } = storageConfig();
 if (mediaStorage) log.info(`Media uploads go to storage ${mediaStorage.id}: ${mediaStorage.name}.`);
 else log.warn("Image uploads are disabled until media storage (STORAGE_1_*) is configured.");

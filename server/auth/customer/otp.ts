@@ -1,14 +1,28 @@
 import { pool, q } from "../../lib/db.js";
 import { bad } from "../../lib/errors.js";
 import { log, maskPhone } from "../../lib/logger.js";
-// SMS temporarily paused by owner, including on the live site.
-// import { checkCode, sendCode, twilioReady } from "../../services/twilio.js";
+import { checkCode, sendCode, twilioReady } from "../../services/twilio.js";
 
-// Temporary fixed-code customer login in every environment.
-// Restore SMS delivery and verification below when ending the temporary mode.
+// APP_MODE picks how customers get their login code:
+//   prod         -> a real SMS through Twilio Verify
+//   local, stag  -> the fixed code below, shown on screen, no SMS sent
+// Unset means local everywhere, so the live server must set APP_MODE=prod.
 const DEMO_CODE = "123456";
-export const demoMode = () => true;
-export const smsEnabled = () => false;
+const APP_MODES = ["local", "stag", "prod"] as const;
+export type AppMode = (typeof APP_MODES)[number];
+
+export function appMode(): AppMode {
+  const value = (process.env.APP_MODE || "").trim().toLowerCase();
+  if (!value) return "local";
+  if (!(APP_MODES as readonly string[]).includes(value))
+    throw new Error(
+      `APP_MODE must be one of ${APP_MODES.join(", ")} (got "${process.env.APP_MODE}").`,
+    );
+  return value as AppMode;
+}
+
+export const demoMode = () => appMode() !== "prod";
+export const smsEnabled = () => !demoMode() && twilioReady();
 
 export function parsePhone(value: unknown) {
   const phone = String(value || "");
@@ -58,21 +72,22 @@ async function recordSend(phone: string, ipHash: string) {
   }
 }
 
-// Records a throttled login request and returns the temporary code. No SMS is sent.
+// Records a throttled login request. In prod Twilio sends the code by SMS; in
+// local and stag no SMS is sent and the fixed code is returned to show on screen.
 export async function requestOtp(
   phone: string,
   ipHash: string,
   requestId?: string,
 ) {
-  await recordSend(phone, ipHash); // Restore `const sendId =` for SMS cleanup below.
+  const sendId = await recordSend(phone, ipHash);
+  const demo = demoMode();
   log.info("otp requested", {
     requestId,
     phone: maskPhone(phone),
-    mode: demoMode() ? "demo" : "twilio",
+    mode: demo ? "demo" : "twilio",
+    appMode: appMode(),
   });
-  return { demoCode: DEMO_CODE };
-  /* SMS delivery temporarily paused:
-  if (demoMode()) return { demoCode: DEMO_CODE };
+  if (demo) return { demoCode: DEMO_CODE };
   try {
     await sendCode(phone);
   } catch (error) {
@@ -81,7 +96,6 @@ export async function requestOtp(
     throw error;
   }
   return {};
-  */
 }
 
 // Throws unless the code is valid for the phone.
@@ -89,13 +103,14 @@ export async function verifyOtp(phone: string, code: unknown) {
   const otp = String(code || "");
   if (!/^\d{4,10}$/.test(otp))
     throw bad("Enter the six-digit verification code.");
-  /* SMS verification temporarily paused:
-  if (twilioReady()) {
+  if (!demoMode()) {
+    // prod: only Twilio decides. The fixed code is never accepted here, even when
+    // Twilio is not configured (checkCode then fails with a 503).
     // Twilio enforces expiry (10 minutes) and a maximum of 5 checks per code.
-    if (!(await checkCode(phone, otp))) throw bad("That code is incorrect. Please try again.", 401);
+    if (!(await checkCode(phone, otp)))
+      throw bad("That code is incorrect. Please try again.", 401);
     return;
   }
-  */
   const recent = await q(
     "SELECT 1 FROM otp_sends WHERE phone = $1 AND sent_at > now() - interval '10 minutes' LIMIT 1",
     [phone],
