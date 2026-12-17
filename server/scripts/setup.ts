@@ -9,8 +9,8 @@ const url = new URL(
   process.env.DATABASE_URL ||
     "postgresql://postgres:postgres@localhost:5436/crysmona",
 );
-if (decodeURIComponent(url.pathname.slice(1)) !== "crysmona")
-  throw new Error("DATABASE_URL must point to the crysmona database.");
+if (!["crysmona", "ong_crysmona_db"].includes(decodeURIComponent(url.pathname.slice(1))))
+  throw new Error("DATABASE_URL must point to the crysmona or ong_crysmona_db database.");
 const pool = new pg.Client({ connectionString: url.toString() });
 await pool.connect();
 try {

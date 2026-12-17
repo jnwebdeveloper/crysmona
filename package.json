@@ -8,6 +8,7 @@
     "dev:web": "vite --config vite.config.ts",
     "dev:api": "tsx watch --include .env server/index.ts",
     "build": "tsc -b && vite build --config vite.config.ts",
+    "package": "npm run build && node scripts/package-deploy.mjs",
     "preview": "vite preview --config vite.config.ts",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",

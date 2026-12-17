@@ -9,3 +9,7 @@ vite.config.d.ts
 
 # Product CSVs for npm run products:import (may contain unpublished data)
 imports/
+
+# VPS deployment: release archives and the production env file (never commit)
+release/
+.env.production.local

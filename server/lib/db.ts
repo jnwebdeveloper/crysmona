@@ -8,8 +8,9 @@ if (process.env.NODE_ENV === "production" && !configuredUrl) {
 const databaseUrl = new URL(
   configuredUrl || "postgresql://postgres:postgres@localhost:5436/crysmona",
 );
-if (decodeURIComponent(databaseUrl.pathname.slice(1)) !== "crysmona") {
-  throw new Error("DATABASE_URL must point to the crysmona database.");
+// "crysmona" on Neon and locally; "ong_crysmona_db" on the VPS.
+if (!["crysmona", "ong_crysmona_db"].includes(decodeURIComponent(databaseUrl.pathname.slice(1)))) {
+  throw new Error("DATABASE_URL must point to the crysmona or ong_crysmona_db database.");
 }
 // Each serverless instance gets its own pool; keep it small so concurrent instances
 // stay within the database's connection limit, and fail fast instead of hanging.
