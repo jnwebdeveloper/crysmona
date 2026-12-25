@@ -157,7 +157,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Crysmona. All rights reserved.</p>
         <span className="footer-signoff">
-          A little wonder. A lasting connection.
+          Crafted by <a href="https://orbinexaglobal.com/">Orbinexa Global</a>
         </span>
         <nav aria-label="Legal">
           <Link to="/privacy">Privacy Policy</Link>

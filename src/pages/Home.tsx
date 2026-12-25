@@ -133,9 +133,6 @@ export default function Home() {
             <ProductCard key={p.slug} p={p} add={add} />
           ))}
         </div>
-        <a className="view-all" onClick={() => navTo("/jewellery")}>
-          VIEW ALL JEWELLERY <ArrowRight />
-        </a>
       </section>
       <section className="jewellery">
         <span>EXPLORE OUR COLLECTIONS</span>

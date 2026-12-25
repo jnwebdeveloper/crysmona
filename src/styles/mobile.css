@@ -1,0 +1,333 @@
+/* Storefront layouts. Keep these rules scoped so the admin and inventory
+   applications retain their own responsive layouts. */
+.storefront-shell {
+  min-width: 0;
+}
+.storefront-shell :where(img, video, iframe) {
+  max-width: 100%;
+}
+.storefront-shell :where(.page, .page > section, .page > div, .pdp-info,
+  .checkout-form, .checkout-summary, .cart-items, .cart-summary) {
+  min-width: 0;
+}
+.storefront-shell :where(h1, h2, h3, p, dd, .rich-text, .cart-item-info) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .storefront-shell .pdp-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 48px);
+  }
+  .storefront-shell .site-nav nav .mega-menu {
+    position: static;
+    box-shadow: none;
+  }
+  .storefront-shell .site-nav nav .mega-intro {
+    display: block;
+  }
+  .storefront-shell .site-nav nav .mega-intro :is(span, h2, p) {
+    display: none;
+  }
+  .storefront-shell .site-nav nav .mega-menu {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 0 16px 12px;
+  }
+  .storefront-shell .site-nav nav .mega-feature {
+    display: none;
+  }
+  .storefront-shell .site-nav nav .mega-intro > a {
+    margin: 0;
+    padding: 10px 0;
+    width: auto;
+    font-size: 13px;
+  }
+  .storefront-shell .site-nav nav .mega-links a {
+    padding: 10px 0;
+    font-size: 15px;
+    white-space: normal;
+  }
+  .storefront-shell .site-nav nav.open {
+    overscroll-behavior: contain;
+  }
+  .storefront-shell .site-nav nav > .nav-group + a {
+    border-top: 1px solid #e6d9c8;
+  }
+  .storefront-shell .checkout-layout,
+  .storefront-shell .cart-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 35%);
+    gap: 24px;
+  }
+  .storefront-shell .cart-item {
+    grid-template-columns: 90px minmax(0, 1fr) auto 32px;
+    gap: 12px;
+  }
+  .storefront-shell .cart-item > img {
+    width: 90px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 900px) {
+  .storefront-shell .pdp-hero,
+  .storefront-shell .checkout-layout,
+  .storefront-shell .cart-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .storefront-shell .pdp-info {
+    padding-top: 0;
+  }
+  .storefront-shell .product-gallery .pdp-main-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: 650px;
+  }
+  .storefront-shell .pdp-story > img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #fff;
+  }
+  .storefront-shell .pdp-story article {
+    padding: clamp(22px, 5vw, 44px);
+  }
+  .storefront-shell .checkout-summary,
+  .storefront-shell .cart-summary {
+    position: static;
+  }
+  .storefront-shell .search-overlay {
+    padding: 12px;
+    align-items: start;
+    overflow-y: auto;
+  }
+  .storefront-shell .search-panel {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 28px 20px 20px;
+  }
+  .storefront-shell .search-results {
+    max-height: 45dvh;
+    overscroll-behavior: contain;
+  }
+  .storefront-shell :is(.login-modal, .account-dialog) {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+  .storefront-shell .login-backdrop {
+    padding: 12px;
+  }
+  .storefront-shell .consent-banner {
+    max-height: 45dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .storefront-shell .site-nav {
+    gap: 4px;
+    padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+  }
+  .storefront-shell .site-nav .brand,
+  .storefront-shell .site-nav .brand img {
+    width: clamp(88px, 27vw, 140px);
+    min-width: 0;
+  }
+  .storefront-shell .site-nav .nav-icons {
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .storefront-shell .site-nav .nav-icons > button {
+    width: 40px;
+    height: 44px;
+    padding: 0;
+    display: grid !important;
+    place-items: center;
+  }
+  .storefront-shell .site-nav .nav-icons > button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .storefront-shell .site-nav .account-btn span {
+    display: none;
+  }
+  .storefront-shell .hero.hero-carousel .hero-copy {
+    padding: 110px 6% 28px;
+  }
+  .storefront-shell .hero.hero-carousel .hero-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+  .storefront-shell .hero h1,
+  .storefront-shell .page-hero h1,
+  .storefront-shell .checkout-head h1,
+  .storefront-shell .pdp-info h1 {
+    font-size: clamp(32px, 9vw, 44px);
+    line-height: 1.12;
+  }
+  .storefront-shell .listing .listing-grid,
+  .storefront-shell .product-row,
+  .storefront-shell .recommend > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .storefront-shell .shop-card,
+  .storefront-shell .gem-card {
+    min-width: 0;
+  }
+  .storefront-shell .shop-card .product-photo,
+  .storefront-shell .listing-grid .product-photo {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .storefront-shell .shop-card-body {
+    padding: 12px 10px;
+  }
+  .storefront-shell .shop-card h3 {
+    font-size: clamp(18px, 5vw, 24px);
+    line-height: 1.2;
+  }
+  .storefront-shell .product-price {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .storefront-shell .product-price b {
+    font-size: 18px !important;
+  }
+  .storefront-shell .collection-filter-fields,
+  .storefront-shell .checkout-form .two,
+  .storefront-shell .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .storefront-shell .collection-filter-fields > label,
+  .storefront-shell .contact-form > * {
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+  .storefront-shell :is(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .storefront-shell .cart-items {
+    padding-inline: 12px;
+  }
+  .storefront-shell .cart-item {
+    grid-template-columns: 70px minmax(0, 1fr) 32px;
+    gap: 10px;
+    align-items: start;
+    padding-block: 16px;
+  }
+  .storefront-shell .cart-item > img {
+    width: 70px;
+    height: 88px;
+    grid-row: span 2;
+  }
+  .storefront-shell .cart-item > strong {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .storefront-shell .cart-remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .storefront-shell .checkout-product {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .storefront-shell .checkout-product img {
+    width: 52px;
+    height: 62px;
+    grid-row: span 2;
+  }
+  .storefront-shell .checkout-product > strong {
+    grid-column: 2;
+  }
+  .storefront-shell .order-detail-head,
+  .storefront-shell .order-card header {
+    flex-wrap: wrap;
+  }
+  .storefront-shell .login-modal,
+  .storefront-shell .account-form {
+    padding: 28px 20px;
+  }
+  .storefront-shell .search-box input {
+    min-width: 0;
+    font-size: 16px;
+  }
+  .storefront-shell .search-results > button {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .storefront-shell .search-results > button > strong {
+    grid-column: 2;
+  }
+  .storefront-shell .search-results img {
+    width: 44px;
+    height: 48px;
+  }
+  .storefront-shell .cart-toast {
+    max-width: calc(100vw - 24px);
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 360px) {
+  .storefront-shell .site-nav .nav-icons > button {
+    width: 36px;
+  }
+  .storefront-shell .listing .listing-grid,
+  .storefront-shell .product-row {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .storefront-shell .consent-banner {
+    left: 8px;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .storefront-shell .consent-banner p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .storefront-shell .consent-banner a {
+    color: #f5d29b;
+  }
+  .storefront-shell .consent-banner div {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .storefront-shell .consent-banner button {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px;
+  }
+  .storefront-shell:has(.consent-banner) .site-nav nav.open {
+    max-height: 45dvh;
+  }
+}
+
+#footer .footer-signoff {
+  white-space: nowrap;
+}
+#footer .footer-signoff a {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+#footer .footer-signoff a:hover,
+#footer .footer-signoff a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  #footer .footer-signoff {
+    display: inline;
+  }
+}

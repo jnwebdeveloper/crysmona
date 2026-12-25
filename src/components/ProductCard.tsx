@@ -51,7 +51,7 @@ export default function ProductCard({
               add(p);
             }}
           >
-            {(p.stockQty ?? 0) <= 0 ? "Sold out" : <ShoppingBag />}
+            <ShoppingBag aria-hidden="true" />
           </button>
         </div>
       </div>

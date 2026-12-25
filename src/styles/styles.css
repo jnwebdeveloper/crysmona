@@ -1576,6 +1576,16 @@ a {
   font-size: 24px;
   margin: 0 0 6px;
 }
+.shop-card .shop-card-body h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.2;
+  min-height: 2.4em;
+  overflow-wrap: anywhere;
+}
 .shop-card-body > p {
   font-size: 11px;
   color: var(--muted);
@@ -1843,20 +1853,36 @@ a {
   color: var(--muted);
   max-width: 540px;
 }
-/* Product description: cut off (with a fade) when it doesn't fit, see ProductDetail. */
-.pdp-desc .product-description {
-  margin: 0;
+/* Keep the description at its natural width and reserve space for every
+   following element. Expanded descriptions have no height limit. */
+.pdp-info {
+  min-width: 0;
+}
+.pdp-desc-wrap {
+  width: 100%;
+  min-width: 0;
 }
 .pdp-desc {
+  width: 100%;
+  max-width: 540px;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
   overflow: hidden;
-  max-height: calc(13px * 1.8 * 6); /* phones and tall layouts: about 6 lines */
+  max-height: calc(13px * 1.8 * 6);
+}
+.pdp-desc-content {
+  display: flow-root;
+}
+.pdp-desc .product-description {
+  margin: 0;
 }
 .pdp-desc.is-expanded {
   max-height: none;
 }
-.pdp-desc.is-clamped {
-  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
-  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+.pdp-desc.is-clamped:not(.is-expanded) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, #000 85%, transparent);
 }
 .pdp-desc-toggle {
   margin-top: 8px;
@@ -1876,43 +1902,9 @@ a {
   outline: 2px solid #a47835;
   outline-offset: 3px;
 }
-@media (min-width: 901px) {
-  .pdp-desc {
-    max-height: calc(13px * 1.8 * 3); /* when the column has to grow: 3 lines */
-  }
-  .pdp-desc.is-expanded {
-    max-height: none;
-  }
-  /* The gallery keeps its own height (not stretched to the row) so its size can
-     be measured. Fitted: the column takes the gallery's height without adding to
-     it, and the description fills the space between the price and the buttons. */
-  .pdp-hero > .product-gallery {
-    align-self: start;
-  }
-  .pdp-info.pdp-fit {
-    height: 0;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-  .pdp-fit .pdp-desc-wrap {
-    flex: 1 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .pdp-fit .pdp-desc {
-    flex: 0 1 auto;
-    min-height: calc(13px * 1.8 * 3);
-    max-height: none;
-  }
-  .pdp-fit .pdp-desc-wrap + * {
-    margin-top: 22px;
-  }
-  .pdp-fit .pdp-buy {
-    margin-bottom: 0;
-  }
+.pdp-info > .stock-status {
+  margin: 18px 0 0;
+  max-width: none;
 }
 .qty {
   display: flex;
@@ -3275,6 +3267,40 @@ a {
 .info-feature.reverse button {
   color: #6d4928;
 }
+.info-feature article > a {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 14px 22px;
+  border: 1px solid #8f642c;
+  background: linear-gradient(90deg, #8f642c, #a87836);
+  color: #fff;
+  font: 600 11px/1.4 Montserrat, Arial, sans-serif;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.info-feature article > a:visited {
+  color: #fff;
+}
+.info-feature article > a:hover {
+  background: #79501f;
+}
+.info-feature article > a:focus-visible {
+  outline: 2px solid #79501f;
+  outline-offset: 3px;
+}
+.info-feature article > a svg {
+  width: 17px;
+  height: 17px;
+}
+.info-feature:not(.reverse) article > a:focus-visible {
+  outline-color: #e7c58c;
+}
 .about-values {
   text-align: center;
   padding: 85px 6%;
@@ -4082,6 +4108,12 @@ html {
 /* Match gemstone card typography to the curated jewellery product cards. */
 .gem-info h3 {
   font-size: 24px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .gem-info > div > span {
   font-family: Montserrat, Arial, sans-serif;
@@ -4807,8 +4839,15 @@ html {
   font-size: 12px;
   letter-spacing: normal;
 }
-.collection-filter-fields select {
-  padding-right: 24px;
+.collection-filter-fields select,
+.collection-sort select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23756252' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
 }
 .collection-search > span {
   position: relative;

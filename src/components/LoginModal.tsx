@@ -30,6 +30,7 @@ export function LoginModal({
     const old = document.body.style.overflow;
     const previous = document.activeElement as HTMLElement;
     document.body.style.overflow = "hidden";
+    dialog.current?.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab") {
@@ -39,7 +40,7 @@ export function LoginModal({
         if (!nodes?.length) return;
         const first = nodes[0],
           last = nodes[nodes.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) {
           e.preventDefault();
           last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -112,6 +113,7 @@ export function LoginModal({
       <div
         ref={dialog}
         className="account-dialog"
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="login-title"
@@ -162,7 +164,6 @@ export function LoginModal({
                 <div className="account-phone">
                   <span>+91</span>
                   <input
-                    autoFocus
                     required
                     type="tel"
                     inputMode="numeric"
@@ -190,7 +191,6 @@ export function LoginModal({
                   maxLength={6}
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                  placeholder="000000"
                 />
               </label>
             )}

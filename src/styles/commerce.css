@@ -348,6 +348,18 @@
   letter-spacing: 12px;
   margin-top: 9px;
 }
+.account-dialog:focus {
+  outline: none;
+}
+.account-phone input:focus,
+.account-code:focus {
+  outline: none;
+}
+.account-phone:focus-within,
+.account-code:focus {
+  border-color: #a37a43;
+  box-shadow: 0 0 0 2px #a37a4326;
+}
 .account-submit {
   width: 100%;
   margin-top: 18px;
@@ -494,15 +506,6 @@
   font-size: 10px;
   line-height: 1.7;
   color: #7f6a56;
-}
-.paypal-conversion {
-  padding: 15px;
-  background: #edf5fd;
-  font-size: 12px;
-  line-height: 1.8;
-}
-.paypal-conversion small {
-  display: block;
 }
 .coupon-box {
   display: flex;
@@ -1299,9 +1302,11 @@ button:disabled {
   opacity: 0.5;
 }
 .product-price button:disabled {
-  width: auto;
-  font-size: 11px;
-  padding: 8px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 .image-upload {
   display: grid;

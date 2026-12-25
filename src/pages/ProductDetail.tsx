@@ -69,46 +69,26 @@ export default function ProductDetail({ product }: { product: Product }) {
     if (!specs.some(([name]) => name.toLowerCase() === key.trim().toLowerCase()))
       specs.push([key, value]);
   const specRows = specs.filter(([, value]) => value?.trim());
-  // On desktop the info column matches the gallery's height: the description
-  // takes the space left, is cut off with "View more" when too long, and the buy
-  // buttons line up with the bottom of the gallery. If even a 3-line description
-  // doesn't fit, the column is allowed to grow instead ("tall").
-  const infoRef = useRef<HTMLElement>(null);
+  // Keep the description in normal document flow so long text never overlaps
+  // the availability message or purchase controls.
   const descRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
-  const [tall, setTall] = useState(false);
   const [clamped, setClamped] = useState(false);
   useLayoutEffect(() => {
-    const info = infoRef.current,
-      desc = descRef.current;
-    if (!info || !desc) return;
+    const desc = descRef.current;
+    const content = contentRef.current;
+    if (!desc || !content) return;
     const measure = () => {
-      if (info.classList.contains("pdp-fit") && info.scrollHeight > info.clientHeight + 1) {
-        setTall(true);
-        return;
-      }
-      setClamped(!expanded && desc.scrollHeight > desc.clientHeight + 1);
+      const lineHeight = Number.parseFloat(getComputedStyle(desc).lineHeight);
+      setClamped(content.getBoundingClientRect().height > lineHeight * 6 + 1);
     };
     measure();
-    // When the gallery or window really changes size (images loading, resizing),
-    // check again from the fitted layout.
-    const gallery = info.previousElementSibling as HTMLElement | null;
-    const size = () => `${gallery?.offsetHeight}x${window.innerWidth}`;
-    let last = size();
-    const recheck = () => {
-      if (size() === last) return;
-      last = size();
-      setTall(false);
-      measure();
-    };
-    const observer = new ResizeObserver(recheck);
-    if (gallery) observer.observe(gallery);
-    window.addEventListener("resize", recheck);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", recheck);
-    };
-  }, [expanded, tall, product.description]);
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    observer.observe(desc);
+    return () => observer.disconnect();
+  }, [product.description]);
   return (
     <main className="page product-page">
       <nav className="crumbs" aria-label="Breadcrumb">
@@ -131,10 +111,7 @@ export default function ProductDetail({ product }: { product: Product }) {
       </nav>
       <section className="pdp-hero">
         <ProductGallery product={product} />
-        <article
-          ref={infoRef}
-          className={"pdp-info" + (!expanded && !tall ? " pdp-fit" : "")}
-        >
+        <article className="pdp-info">
           <span>{copy.eyebrow}</span>
           <h1>{product.name}</h1>
           {isGem && (
@@ -154,7 +131,9 @@ export default function ProductDetail({ product }: { product: Product }) {
                 (clamped ? " is-clamped" : "")
               }
             >
-              <RichText className="product-description" value={product.description} />
+              <div ref={contentRef} className="pdp-desc-content">
+                <RichText className="product-description" value={product.description} />
+              </div>
             </div>
             {(clamped || expanded) && (
               <button
