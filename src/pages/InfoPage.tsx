@@ -32,6 +32,7 @@ export default function InfoPage({ title }: { title: string }) {
       <section className="info-feature">
         {hero.image_url && <img src={hero.image_url} alt={hero.title} />}
         <article>
+          <h2>{craft ? "Inspired by the Gemstone" : "More Than Jewellery"}</h2>
           <RichText value={hero.body} />
         </article>
       </section>

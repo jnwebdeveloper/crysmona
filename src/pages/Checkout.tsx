@@ -174,18 +174,11 @@ export default function Checkout() {
                       ? "Continue to PayPal to approve your payment."
                       : "PayPal is currently unavailable. Please try again later or contact us."}
                   </small>
+                  {config?.available && config.sandbox && (
+                    <small>Sandbox checkout · Test payments only.</small>
+                  )}
                 </span>
               </label>
-              {method === "paypal" && quote && config?.available && (
-                <p className="paypal-conversion">
-                  PayPal checkout: <b>US${(quote.total / 100).toFixed(2)}</b>
-                  <br />
-                  All prices and payments are in USD.
-                  {config.sandbox && (
-                    <small> Sandbox checkout · Test payments only.</small>
-                  )}
-                </p>
-              )}
             </fieldset>
             {error && (
               <p className="form-error" role="alert">

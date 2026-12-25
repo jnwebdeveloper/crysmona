@@ -18,8 +18,10 @@ export default function StoreLayout() {
     <StoreProvider>
       <UiProvider>
         <CartProvider>
-          <StoreEffects />
-          <StoreShell />
+          <div className="storefront-shell">
+            <StoreEffects />
+            <StoreShell />
+          </div>
         </CartProvider>
       </UiProvider>
     </StoreProvider>
