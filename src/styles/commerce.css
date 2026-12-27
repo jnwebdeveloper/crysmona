@@ -1919,3 +1919,74 @@ footer section a {
     transition: none;
   }
 }
+
+/* Country selection for phone sign-in */
+.login-phone-field {
+  display: block;
+  width: 100%;
+}
+.login-phone-field .account-phone {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0;
+  align-items: stretch;
+}
+.login-phone-field .account-phone input {
+  flex: 1 1 0;
+  width: 0;
+  box-sizing: border-box;
+}
+.country-phone { position: relative; }
+.country-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  border: 0;
+  border-right: 1px solid #e4d6c4;
+  background: transparent;
+  color: #33271e;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.country-toggle svg:first-child, .country-options svg {
+  width: 22px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.country-toggle svg:last-child { width: 14px; height: 14px; }
+.country-toggle:focus-visible, .country-search input:focus-visible {
+  outline: 2px solid #a37a43;
+  outline-offset: -2px;
+}
+.country-menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: #fffaf3;
+  border: 1px solid #d6c6af;
+  box-shadow: 0 8px 24px #33271e26;
+}
+.country-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #e4d6c4;
+}
+.country-search svg { width: 17px; height: 17px; color: #806548; }
+.country-search input { min-width: 0; width: 100%; padding: 8px; border: 1px solid #d6c6af; background: white; }
+.country-options { max-height: min(220px, 28dvh); overflow-y: auto; }
+.country-options > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.country-options > div.active { background: #eee1d0; }
+.country-options b { margin-left: auto; font-weight: 500; }
+.country-options p { padding: 12px; font-size: 12px; }

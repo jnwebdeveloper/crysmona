@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { api } from "../lib/Store";
+import { CountryPhoneInput } from "./CountryPhoneInput";
+import { nationalPhone, type CountryCode } from "../../shared/phone";
 export function LoginModal({
   onClose,
   onLogin,
@@ -18,7 +20,9 @@ export function LoginModal({
   onLogin: (user: any) => void;
   beforeLogin?: () => Promise<void>;
 }) {
-  const [phone, setPhone] = useState(""),
+  const [country, setCountry] = useState<CountryCode>("IN"),
+    [phone, setPhone] = useState(""),
+    [verifiedPhone, setVerifiedPhone] = useState(""),
     [otp, setOtp] = useState(""),
     [step, setStep] = useState<"phone" | "otp">("phone"),
     [error, setError] = useState(""),
@@ -56,10 +60,10 @@ export function LoginModal({
       previous?.focus({ preventScroll: true });
     };
   }, []);
-  const requestCode = async () => {
+  const requestCode = async (number: string) => {
     const response = await api("/auth/request-otp", {
       method: "POST",
-      body: JSON.stringify({ phone }),
+      body: JSON.stringify({ phone: number }),
     });
     setDemo(response.demoCode || "");
   };
@@ -68,9 +72,9 @@ export function LoginModal({
     setNotice("");
     setBusy(true);
     try {
-      await requestCode();
+      await requestCode(verifiedPhone);
       setOtp("");
-      setNotice("Use the verification code shown below.");
+      setNotice(demo ? "Use the verification code shown below." : "A new verification code has been sent.");
     } catch (e: any) {
       setError(e.message);
     } finally {
@@ -84,14 +88,20 @@ export function LoginModal({
     setBusy(true);
     try {
       if (step === "phone") {
-        await requestCode();
+        const number = nationalPhone(phone, country);
+        if (!number) {
+          setError("Enter a valid phone number for the selected country.");
+          return;
+        }
+        await requestCode(number);
+        setVerifiedPhone(number);
         setStep("otp");
       } else {
         // Finish saving the guest bag before the server merges it into the account.
         await beforeLogin?.();
         const user = await api("/auth/verify-otp", {
           method: "POST",
-          body: JSON.stringify({ phone, otp }),
+          body: JSON.stringify({ phone: verifiedPhone, otp }),
         });
         onLogin(user);
         onClose();
@@ -152,32 +162,16 @@ export function LoginModal({
           </h2>
           <p>
             {step === "phone"
-              ? "Sign in or create your account with your mobile number."
+              ? "Sign in with your mobile number."
               : demo
-                ? "Use code " + demo + " to sign in with +91 " + phone + "."
-                : "Enter the six-digit code for +91 " + phone + "."}
+                ? "Use code " + demo + " to sign in with " + verifiedPhone + "."
+                : "Enter the six-digit code for " + verifiedPhone + "."}
           </p>
           <form onSubmit={submit}>
             {step === "phone" ? (
-              <label>
-                Mobile number
-                <div className="account-phone">
-                  <span>+91</span>
-                  <input
-                    required
-                    type="tel"
-                    inputMode="numeric"
-                    autoComplete="tel-national"
-                    pattern="[0-9]{10}"
-                    maxLength={10}
-                    value={phone}
-                    onChange={(e) =>
-                      setPhone(e.target.value.replace(/\D/g, ""))
-                    }
-                    placeholder="Your mobile number"
-                  />
-                </div>
-              </label>
+              <div className="login-phone-field">
+                <CountryPhoneInput country={country} onCountry={setCountry} value={phone} onChange={setPhone} />
+              </div>
             ) : (
               <label>
                 Verification code
