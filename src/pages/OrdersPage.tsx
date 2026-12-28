@@ -1,6 +1,7 @@
 import { ArrowRight, ShoppingBag } from "lucide-react";
 import React, { useEffect, useState } from "react";
 
+import { displayCustomerPhone } from "../../shared/phone";
 import Loader from "../components/Loader";
 import { api, go as navTo, useStore } from "../lib/Store";
 import { Order, money } from "../lib/model";
@@ -35,7 +36,7 @@ export default function OrdersPage() {
   return (
     <>
       <div className="account-strip">
-        <span>Signed in as +91 {user?.phone}</span>
+        <span>Signed in as {displayCustomerPhone(user?.phone || "")}</span>
         <button onClick={signOut}>Sign out</button>
       </div>
       {error && <p className="form-error">{error}</p>}

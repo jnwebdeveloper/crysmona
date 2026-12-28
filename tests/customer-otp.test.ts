@@ -102,7 +102,7 @@ for (const mode of ["local", "stag"]) {
       db.throttled = true;
       await assert.rejects(requestOtp("9876543210", "test-ip"), /30 seconds/);
       assert.equal((globalThis.fetch as any).mock.callCount(), 0);
-      assert.throws(() => parsePhone("123"), /10-digit/);
+      assert.throws(() => parsePhone("123"), /valid phone number/);
     });
   });
 }

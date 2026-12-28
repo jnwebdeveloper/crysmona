@@ -1,3 +1,5 @@
+import { parsePhoneNumberFromString } from "libphonenumber-js/max";
+import { customerPhoneKey, validMobile } from "../../../shared/phone.js";
 import { pool, q } from "../../lib/db.js";
 import { bad } from "../../lib/errors.js";
 import { log, maskPhone } from "../../lib/logger.js";
@@ -25,9 +27,11 @@ export const demoMode = () => appMode() !== "prod";
 export const smsEnabled = () => !demoMode() && twilioReady();
 
 export function parsePhone(value: unknown) {
-  const phone = String(value || "");
-  if (!/^\d{10}$/.test(phone)) throw bad("Enter a 10-digit phone number.");
-  return phone;
+  if (typeof value !== "string" || !/^(?:\+\d{7,15}|\d{10})$/.test(value))
+    throw bad("Enter a valid phone number with its country code.");
+  const parsed = parsePhoneNumberFromString(/^\d{10}$/.test(value) ? "+91" + value : value);
+  if (!validMobile(parsed)) throw bad("Enter a valid mobile number with its country code.");
+  return customerPhoneKey(parsed.number);
 }
 
 // Each SMS costs money, so sends are throttled in the database (shared by every

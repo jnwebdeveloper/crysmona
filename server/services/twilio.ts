@@ -10,9 +10,9 @@ export const twilioReady = () =>
       process.env.TWILIO_VERIFY_SERVICE_SID,
   );
 
-// The storefront collects a 10-digit national number; Twilio needs E.164.
+// Legacy Indian accounts use a national number. Other accounts already use E.164.
 export const toE164 = (phone: string) =>
-  (process.env.OTP_COUNTRY_CODE || "+91").trim() + phone;
+  phone.startsWith("+") ? phone : "+91" + phone;
 
 // Customer-facing messages for Twilio error codes worth distinguishing.
 const messages: Record<number, [string, number]> = {
