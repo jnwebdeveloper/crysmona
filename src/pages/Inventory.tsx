@@ -22,20 +22,21 @@ import {
   ArrowUpDown,
 } from "lucide-react";
 import "../styles/inventory.css";
+import { readInventoryResponse } from "../lib/inventoryResponse";
 type Row = Record<string, any>;
 async function api(path: string, body?: unknown, method?: string) {
-  const r = await fetch("/api/inventory" + path, {
-    credentials: "include",
-    method: method || (body === undefined ? "GET" : "POST"),
-    headers: body === undefined ? {} : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await r.json();
-  if (!r.ok)
-    throw Object.assign(new Error(data.error || "Request failed"), {
-      status: r.status,
+  let response: Response;
+  try {
+    response = await fetch("/api/inventory" + path, {
+      credentials: "include",
+      method: method || (body === undefined ? "GET" : "POST"),
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
     });
-  return data;
+  } catch {
+    throw new Error("Cannot reach the inventory API. Check that the server is running.");
+  }
+  return readInventoryResponse(response);
 }
 const sections = [
   ["dashboard", "Dashboard", LayoutDashboard],
